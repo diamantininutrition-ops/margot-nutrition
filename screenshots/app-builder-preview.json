@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Margot Hubert — Diététicienne nutritionniste à Retonfey",
+      "hasCanvas": false,
+      "bodyTextLen": 10806,
+      "bodyTextHash": "462f133d025e0f46f005e3ca3e7f7bc24e9bff89d1f7d7fde4a87054a7f4972f",
+      "bodyTextPrefix": "Margot Hubert Diététicienne nutritionniste à Retonfey « Mieux vo",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Margot Hubert — Diététicienne nutritionniste à Retonfey",
+      "hasCanvas": false,
+      "bodyTextLen": 9544,
+      "bodyTextHash": "5c08b7130390744d8c2e97922f1f57fe5a075b4682fcf1d2fc4110a2a6e3a991",
+      "bodyTextPrefix": "Margot Hubert Diététicienne nutritionniste à Retonfey « Mieux vo",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

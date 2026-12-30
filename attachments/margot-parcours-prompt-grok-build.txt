@@ -1,0 +1,212 @@
+Crée une nouvelle page web « Mon parcours » sur le site de Margot HUBERT, diététicienne-nutritionniste, en t'appuyant sur le projet existant.
+
+1. ROUTE ET INTÉGRATION
+- Analyse d'abord le projet existant : framework, système de routes, composants, charte graphique, métadonnées et données structurées.
+- Crée la route dédiée /mon-parcours/. Les liens internes, la balise canonical, le sitemap et le JSON-LD utilisent cette même URL avec le slash final, sauf si toutes les routes existantes du site suivent une autre convention : dans ce cas, aligne la route sur la convention du site et signale-le-moi.
+- Pré-rends cette page en HTML statique au moment du build. Tout le contenu, les titres, les liens, les métadonnées et le JSON-LD doivent être présents dans le HTML initial, lisibles sans JavaScript par les moteurs de recherche et les IA. Ne masque aucun contenu derrière une animation ou un accordéon qui empêcherait sa lecture sans JavaScript.
+- Réutilise le header et le footer existants, sans modifier leur design. Tous les liens du header et du footer vers les ancres de l'accueil doivent fonctionner depuis cette nouvelle page (par exemple /#accompagnement). Tu peux ajouter un lien discret « Mon parcours » dans le footer.
+- Reprends exactement la charte existante : couleurs, polices, hiérarchie typographique, boutons, cartes, arrondis, ombres, largeurs de conteneur, espacements et ton du site. N'ajoute pas de nouveau style visuel.
+- Page responsive, lisible sur mobile et sur ordinateur, avec une largeur de lecture confortable.
+
+2. LIEN DEPUIS LA SECTION #accompagnement
+- Sur la page d'accueil, dans la section #accompagnement, relie le bouton « En savoir plus sur mon parcours » à la nouvelle page /mon-parcours/.
+- Conserve le libellé et le style de ce bouton. Utilise un vrai lien <a href="/mon-parcours/"> (ou le composant de lien du framework qui génère ce HTML), présent dans le HTML initial.
+- Ne modifie rien d'autre sur l'accueil.
+
+3. CONTENU
+- Reprends fidèlement l'intégralité du texte fourni par Margot à la fin de ce prompt. Conserve la première personne et le sens exact.
+- Tu peux répartir le texte en sections, en paragraphes, en cartes, en listes à puces ou en frise chronologique. N'ajoute aucune information absente de ce texte : pas de diplôme, pas de chiffre, pas de superlatif, pas de promesse de résultat, pas de témoignage.
+- Garde les années et les dates telles qu'elles sont écrites. N'ajoute pas de dates de début ou de fin qui ne figurent pas dans le texte. Le programme « Je t'aime mon cœur » commence à partir de janvier 2027 : conserve cette formulation et ne le présente pas comme déjà commencé.
+- Un seul H1 : « Mon parcours : Margot HUBERT, diététicienne-nutritionniste ».
+- Structure proposée, dans cet ordre :
+  - Introduction : le premier paragraphe, qui commence par « Diplômée en septembre 2012... ».
+  - H2 « Formation » : DUT Génie biologique, option diététique, IUT de Nancy Brabois, septembre 2012. Tu peux y présenter ces éléments sous forme de courte carte, avec une phrase dérivée uniquement du premier paragraphe.
+  - H2 « Expérience hospitalière » : le paragraphe sur ADAPT Thionis et le CHR Metz-Thionville, puis le paragraphe sur l'hôpital Robert Schuman. Une frise chronologique est possible.
+  - H2 « Exercice libéral » : de « En parallèle de mon activité hospitalière... » jusqu'à « ... Retonfey, à 10 minutes de Metz. »
+  - H2 « Enseignement et transmission » : la phrase qui commence par « J'ai également développé une activité d'enseignement... ».
+  - H2 « Prévention et engagement associatif » : le paragraphe sur la Ligue contre le cancer, le Club Cœur et Santé de Mondelange et le programme « Je t'aime mon cœur ».
+  - H2 « Engagement territorial » : les deux paragraphes sur la CPTS de Metz et le Réseau de Santé de Metz Arrondissement (RSMA), éventuellement en deux cartes.
+  - H2 « Ma vision » : le dernier paragraphe.
+- Si tu découpes le paragraphe sur l'exercice libéral et l'enseignement, conserve les deux parties en entier.
+
+4. APPEL À L'ACTION
+- En bas de page, ajoute un appel à l'action vers la prise de rendez-vous ou le contact existant du site. Reprends le lien et, de préférence, le libellé déjà utilisés sur le site. Vérifie que ce lien fonctionne depuis /mon-parcours/. N'invente aucun lien, formulaire, numéro de téléphone ou adresse e-mail.
+
+5. INFORMATIONS À COMPLÉTER
+- RPPS de Margot HUBERT : 10007649113
+- Adresse exacte du cabinet à Retonfey : 10 bis Rue de Metz, 57645 Retonfey
+- Profil LinkedIn : https://www.linkedin.com/in/margot-hubert-243a182b6/
+- Profil Doctolib : https://www.doctolib.fr/dieteticien/retonfey/margot-hubert-retonfey
+- Photo de Margot : [À COMPLÉTER : chemin du fichier de la photo de Margot HUBERT]
+
+Règles pour ces champs :
+- N'invente aucune de ces informations.
+- La photo reste à compléter, car le site est en construction : ne reprends aucune ancienne valeur pour ce champ et considère-le comme vide tant que je ne te l'ai pas fournie.
+- Omets entièrement du JSON-LD tout champ resté vide ou encore sous forme de marqueur [À COMPLÉTER : ...]. Dans ce cas, supprime la propriété concernée (identifier, workLocation, image, ou l'entrée correspondante de sameAs), et supprime sameAs s'il ne reste aucun profil.
+- N'affiche jamais de marqueur [À COMPLÉTER : ...] sur la page publique. Si l'adresse n'est pas renseignée, garde seulement la mention « dans la commune de Retonfey, à 10 minutes de Metz ».
+- Pour la photo, utilise uniquement celle que je fournirai, avec le texte alternatif « Margot HUBERT, diététicienne-nutritionniste » et des dimensions définies. Tant qu'aucune photo n'est fournie, affiche le haut de page sans image et omets image du JSON-LD. N'utilise ni photo générée ni photo de banque d'images.
+- N'utilise jamais l'URL de l'aperçu ou de la sandbox dans la canonical, les balises Open Graph, le JSON-LD, le sitemap ou llms.txt.
+
+6. BALISES SEO ET FIL D'ARIANE
+- title : Mon parcours | Margot HUBERT, diététicienne-nutritionniste
+- meta description (155 caractères maximum) : Découvrez le parcours de Margot HUBERT, diététicienne-nutritionniste à Retonfey : expérience hospitalière, exercice libéral, prévention et coordination.
+- canonical : URL absolue de la page, soit SITE_URL suivi de /mon-parcours/.
+- Open Graph :
+  - og:type : profile
+  - og:title : identique au title
+  - og:description : identique à la meta description
+  - og:url : identique à la canonical
+  - og:locale : fr_FR
+  - og:image : URL absolue de la photo de Margot une fois que je te l'aurai fournie. Sinon, omets og:image.
+- Fil d'Ariane visible en haut de la page, au-dessus du H1 : « Accueil › Mon parcours », dans un élément <nav aria-label="Fil d'Ariane">. « Accueil » renvoie vers / et « Mon parcours » porte aria-current="page".
+- SITE_URL désigne le nom de domaine déjà configuré dans le projet (avec https:// et sans slash final). Ne l'invente pas et n'utilise jamais l'URL de l'aperçu ou de la sandbox. Si aucun domaine n'est configuré, utilise des liens internes relatifs pour la navigation visible, omets temporairement la canonical et og:url, et signale-le-moi.
+
+7. DONNÉES STRUCTURÉES JSON-LD
+Ajoute le script application/ld+json suivant dans le HTML pré-rendu de la page. Adapte-le selon les règles ci-dessous.
+
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "SITE_URL/mon-parcours/#profilepage",
+      "url": "SITE_URL/mon-parcours/",
+      "name": "Mon parcours | Margot HUBERT, diététicienne-nutritionniste",
+      "description": "Découvrez le parcours de Margot HUBERT, diététicienne-nutritionniste à Retonfey : expérience hospitalière, exercice libéral, prévention et coordination.",
+      "inLanguage": "fr-FR",
+      "dateCreated": "DATE_CREATION_REELLE",
+      "dateModified": "DATE_MODIFICATION_REELLE",
+      "mainEntity": {
+        "@id": "SITE_URL/#margot"
+      },
+      "breadcrumb": {
+        "@id": "SITE_URL/mon-parcours/#breadcrumb"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "SITE_URL/#margot",
+      "name": "Margot HUBERT",
+      "jobTitle": "Diététicienne-nutritionniste",
+      "url": "SITE_URL/mon-parcours/",
+      "image": "[À COMPLÉTER : chemin du fichier de la photo de Margot HUBERT]",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "RPPS",
+        "value": "10007649113"
+      },
+      "workLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "10 bis Rue de Metz",
+          "postalCode": "57645",
+          "addressLocality": "Retonfey",
+          "addressCountry": "FR"
+        }
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "IUT Nancy-Brabois"
+      },
+      "worksFor": [
+        {
+          "@type": "Organization",
+          "name": "Communauté Professionnelle Territoriale de Santé (CPTS) de Metz"
+        }
+      ],
+      "memberOf": [
+        {
+          "@type": "Organization",
+          "name": "Communauté Professionnelle Territoriale de Santé (CPTS) de Metz"
+        },
+        {
+          "@type": "Organization",
+          "name": "Réseau de Santé de Metz Arrondissement (RSMA)"
+        }
+      ],
+      "knowsAbout": [
+        "Nutrition clinique",
+        "Prévention en santé",
+        "Éducation thérapeutique du patient",
+        "Coordination des parcours de soins",
+        "Diabétologie",
+        "Néphrologie",
+        "Médecine polyvalente",
+        "Dialyse",
+        "Obésité",
+        "Chirurgie bariatrique",
+        "Chirurgie digestive",
+        "Hépato-gastro-entérologie",
+        "Urologie",
+        "Promotion de la santé",
+        "Prévention primaire des maladies cardiovasculaires",
+        "Coordination pluriprofessionnelle"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/margot-hubert-243a182b6/",
+        "https://www.doctolib.fr/dieteticien/retonfey/margot-hubert-retonfey"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "SITE_URL/mon-parcours/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "SITE_URL/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mon parcours",
+          "item": "SITE_URL/mon-parcours/"
+        }
+      ]
+    }
+  ]
+}
+
+Règles JSON-LD :
+- Remplace les marqueurs par les valeurs renseignées ou déjà présentes dans le projet. Supprime les propriétés dont la valeur reste inconnue. N'inclus aucun marqueur restant dans le JSON-LD final.
+- L'identifiant de la personne se termine par #margot. Si le site contient déjà une entité Person pour Margot HUBERT, évite les doublons et garde un identifiant unique et cohérent terminé par #margot sur toutes les pages concernées, en mettant à jour les références existantes.
+- dateCreated et dateModified doivent être des dates complètes avec heure et fuseau horaire, par exemple 2026-12-29T15:00:00+01:00, car une date seule peut provoquer une erreur dans Google Search Console. Remplace DATE_CREATION_REELLE par la date et l'heure réelles de création de la page, et DATE_MODIFICATION_REELLE par la date et l'heure réelles de sa dernière modification (Europe/Paris : +01:00 en hiver, +02:00 en été). Lors des modifications suivantes, conserve dateCreated et mets à jour dateModified.
+- worksFor et memberOf ne contiennent que les structures indiquées : la CPTS de Metz et le Réseau de Santé de Metz Arrondissement (RSMA). N'y ajoute pas les anciens hôpitaux ni le programme « Je t'aime mon cœur ».
+- Si une valeur d'adresse se trouve dans le JSON-LD, mets dans streetAddress uniquement le numéro et le nom de la rue, et ajoute postalCode seulement s'il est fourni.
+- Remplace SITE_URL par le domaine déjà configuré dans le projet. S'il n'y en a aucun, utilise des identifiants relatifs cohérents et signale-le-moi, sans mettre l'URL de l'aperçu.
+- N'ajoute aucun AggregateRating ni aucune Review. N'utilise pas @type: "Dietitian". N'ajoute aucune donnée inventée. Vérifie que le JSON final est valide.
+
+8. SITEMAP ET LLMS.TXT
+- Si le site possède un sitemap.xml (fichier statique ou généré), ajoutes-y l'URL absolue de la nouvelle page, avec la méthode de génération existante.
+- Si le site possède un fichier llms.txt, ajoutes-y une ligne reliant la nouvelle page, avec une description courte tirée uniquement du texte de Margot. Si llms-full.txt existe, complète-le aussi.
+- Si l'un de ces fichiers n'existe pas, ne le crée pas : signale-le-moi.
+
+9. VÉRIFICATIONS FINALES
+- N'utilise aucun tiret cadratin dans les textes, les titres, les balises, le JSON-LD ou les fichiers créés ou modifiés.
+- Vérifie que /mon-parcours/ renvoie un seul H1 et que tout le texte de Margot est présent dans le HTML sans JavaScript.
+- Vérifie que le bouton « En savoir plus sur mon parcours » de #accompagnement ouvre la nouvelle page et que l'appel à l'action final fonctionne.
+- Vérifie la longueur de la meta description et la validité du JSON-LD.
+- À la fin, indique-moi les fichiers créés ou modifiés et la liste des informations restées inconnues.
+
+10. TEXTE FOURNI PAR MARGOT (à reprendre fidèlement)
+
+Synthèse de mon parcours professionnel
+Diplômée en septembre 2012 d'un DUT Génie biologique, option diététique, à l'IUT de Nancy Brabois, j'ai construit mon parcours professionnel autour de la nutrition clinique, de la prévention en santé, de l'éducation thérapeutique du patient et de la coordination des parcours de soins.
+
+J'ai débuté ma carrière au sein du service de soins de suite et de réadaptation ADAPT Thionis à Thionville, avant de rejoindre, de 2013 à 2016, le CHR Metz-Thionville, à l'hôpital de Mercy à Metz. J'y ai développé mon expertise dans différents domaines : diabétologie, néphrologie, médecine polyvalente, dialyse, obésité et chirurgie bariatrique.
+
+De 2017 à 2023, j'ai poursuivi mon expérience hospitalière au sein de l'hôpital Robert Schuman à Metz, appartenant au groupe UNEOS, en intervenant principalement dans les services de surveillance continue, de chirurgie digestive, d'hépato-gastro-entérologie et d'urologie, ainsi que dans d'autres services lors de remplacements.
+
+En parallèle de mon activité hospitalière, j'exerce depuis 2014 en tant que diététicienne-nutritionniste libérale. Tout d'abord, en effectuant les consultations libérales à domicile, jusqu'en 2017, où j'ai eu l'opportunité d'ouvrir mon cabinet libéral à Yutz, auprès d'une équipe pluriprofessionnelle. Depuis 2026, j'ai transféré mon cabinet libéral dans la commune de Retonfey, à 10 minutes de Metz. J'ai également développé une activité d'enseignement et de transmission des connaissances auprès de différents publics, notamment des étudiants de troisième année en Activité Physique Adaptée (APA) à la faculté du Bridoux à Metz, des étudiants en soins infirmiers (IFSI) et des apprentis en CFA.
+
+Mon engagement dans la prévention et la promotion de la santé m'a amené à collaborer avec différentes associations, notamment la Ligue contre le cancer et le Club Cœur et Santé de Mondelange. À partir de janvier 2027, j'intègre également le programme « Je t'aime mon cœur », dédié à la prévention primaire des maladies cardiovasculaires.
+
+Investie dans la dynamique territoriale de santé, je suis membre du conseil d'administration de la Communauté Professionnelle Territoriale de Santé (CPTS) de Metz, auprès de laquelle j'interviens également en qualité de diététicienne-nutritionniste.
+
+Enfin, mes fonctions de présidente et de coordinatrice du Réseau de Santé de Metz Arrondissement (RSMA) me permettent d'élargir mon champ d'action à l'éducation thérapeutique du patient (ETP), à la promotion de la santé, à la coordination pluriprofessionnelle ainsi qu'à la conception, au pilotage et au déploiement d'actions et de projets innovants répondant aux besoins de santé du territoire.
+
+La complémentarité de ces expériences hospitalières, libérales, pédagogiques, associatives et institutionnelles m'a permis de développer une vision globale et transversale de la santé, fondée sur la pluridisciplinarité, la prévention, l'accompagnement des patients et la coopération entre les acteurs du territoire.
+
+N'exporte pas sur GitHub sans mon accord.
