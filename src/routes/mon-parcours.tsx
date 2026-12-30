@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { pageHead, SITE_ORIGIN } from "@/lib/site-meta";
 
 const DOCTOLIB = "https://www.doctolib.fr/dieteticien/retonfey/margot-hubert-retonfey";
 const TITLE = "Mon parcours | Margot HUBERT, diététicienne-nutritionniste";
@@ -14,22 +15,22 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "ProfilePage",
-      "@id": "/mon-parcours#profilepage",
-      url: "/mon-parcours",
+      "@id": `${SITE_ORIGIN}/mon-parcours/#profilepage`,
+      url: `${SITE_ORIGIN}/mon-parcours/`,
       name: TITLE,
       description: DESCRIPTION,
       inLanguage: "fr-FR",
       dateCreated: DATE_CREATED,
       dateModified: DATE_MODIFIED,
-      mainEntity: { "@id": "/#margot" },
-      breadcrumb: { "@id": "/mon-parcours#breadcrumb" },
+      mainEntity: { "@id": `${SITE_ORIGIN}/#margot` },
+      breadcrumb: { "@id": `${SITE_ORIGIN}/mon-parcours/#breadcrumb` },
     },
     {
       "@type": "Person",
-      "@id": "/#margot",
+      "@id": `${SITE_ORIGIN}/#margot`,
       name: "Margot HUBERT",
       jobTitle: "Diététicienne-nutritionniste",
-      url: "/mon-parcours",
+      url: `${SITE_ORIGIN}/mon-parcours/`,
       identifier: {
         "@type": "PropertyValue",
         propertyID: "RPPS",
@@ -90,19 +91,19 @@ const jsonLd = {
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "/mon-parcours#breadcrumb",
+      "@id": `${SITE_ORIGIN}/mon-parcours/#breadcrumb`,
       itemListElement: [
         {
           "@type": "ListItem",
           position: 1,
           name: "Accueil",
-          item: "/",
+          item: `${SITE_ORIGIN}/`,
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Mon parcours",
-          item: "/mon-parcours",
+          item: `${SITE_ORIGIN}/mon-parcours/`,
         },
       ],
     },
@@ -111,14 +112,7 @@ const jsonLd = {
 
 export const Route = createFileRoute("/mon-parcours")({
   head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:type", content: "profile" },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:locale", content: "fr_FR" },
-    ],
+    ...pageHead({ title: TITLE, description: DESCRIPTION, path: "/mon-parcours", type: "profile" }),
     scripts: [
       {
         type: "application/ld+json",

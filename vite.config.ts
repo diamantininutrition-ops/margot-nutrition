@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { readdirSync, rmSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Plugin } from "vite";
 import { defineConfig } from "vite";
@@ -11,6 +11,8 @@ import { grokPwaPlugin } from "./scripts/grok-pwa-plugin.mjs";
 // @ts-expect-error JS plugin alongside the TS vite config
 import { appEnvPlugin } from "./scripts/app-env-plugin.mjs";
 import { isMigrationFile } from "./scripts/migration-plan.mjs";
+// @ts-expect-error JS module alongside the TS vite config
+import { finalizePageHtml, finalizeStaticSeo } from "./scripts/finalize-static-seo.mjs";
 
 /** The files `src/lib/db.ts` globs — same directory, same non-recursive scope. */
 function hasGlobbedMigrations(root: string): boolean {
@@ -145,7 +147,27 @@ function authPopupPlugin(): Plugin {
 // `0.0.0.0:8080` is the live-preview contract — don't change host/port.
 // The dev server starts once `src/router.tsx` and `src/routes/` exist — see
 // AGENTS.md § "First scaffold".
+const REDIRECT_PATHS = new Set([
+  "/dieteticienne",
+  "/pour-qui",
+  "/contact",
+  "/copie-de-consultations",
+  "/consultations",
+  "/secteur",
+]);
+
+function keepPrerenderPage(page: { path: string }) {
+  const raw = page.path;
+  if (raw.includes("?") || raw.includes("#")) return false;
+  if (raw.length > 1 && raw.endsWith("/")) return false;
+  if (REDIRECT_PATHS.has(raw)) return false;
+  return true;
+}
+
+let cleanedVercelOutput = false;
+
 export default defineConfig(({ command, isPreview }) => ({
+  base: "/",
   server: {
     host: "0.0.0.0",
     port: 8080,
@@ -166,7 +188,28 @@ export default defineConfig(({ command, isPreview }) => ({
     // PWA head + ?install=1 tutorial page; runs before Start/Nitro.
     grokPwaPlugin(),
     tailwindcss(),
-    tanstackStart(),
+    tanstackStart({
+      router: { basepath: "/" },
+      pages: [
+        { path: "/" },
+        { path: "/mon-parcours" },
+        { path: "/confidentialite" },
+        { path: "/mentions-legales" },
+      ],
+      prerender: {
+        enabled: true,
+        crawlLinks: false,
+        autoStaticPathsDiscovery: false,
+        autoSubfolderIndex: true,
+        filter: keepPrerenderPage,
+        onSuccess({ page, html }) {
+          const dir = process.env.TSS_CLIENT_OUTPUT_DIR;
+          if (!dir || !keepPrerenderPage(page)) return;
+          const rel = page.path === "/" ? "index.html" : `${page.path.replace(/^\//, "")}/index.html`;
+          writeFileSync(join(dir, rel), finalizePageHtml(page.path, html));
+        },
+      },
+    }),
     ...(command === "build" || isPreview
       ? [
           nitro({
@@ -179,5 +222,18 @@ export default defineConfig(({ command, isPreview }) => ({
         ]
       : []),
     viteReact(),
+    {
+      name: "margot-static-output",
+      apply: "build",
+      buildStart() {
+        if (cleanedVercelOutput) return;
+        cleanedVercelOutput = true;
+        rmSync(join(process.cwd(), ".vercel/output"), { recursive: true, force: true });
+      },
+      closeBundle() {
+        const dir = join(process.cwd(), ".vercel/output/static");
+        if (existsSync(join(dir, "index.html"))) finalizeStaticSeo(dir);
+      },
+    },
   ],
 }));

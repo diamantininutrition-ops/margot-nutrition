@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -82,7 +82,7 @@ const reviews = [
   },
 ];
 
-const faq = [
+export const faq = [
   {
     q: "Pourquoi consulter une diététicienne nutritionniste ?",
     paragraphs: [
@@ -160,6 +160,14 @@ export function HomePage() {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const sendingRef = useRef(false);
+
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView();
+  }, []);
 
   useEffect(() => {
     const apply = () => {
@@ -188,6 +196,7 @@ export function HomePage() {
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sendingRef.current) return;
     setError("");
     const form = e.currentTarget;
     const data = new FormData(form);
@@ -207,6 +216,7 @@ export function HomePage() {
       "subject",
       objet ? `Nouveau message depuis margothubertdiet.com : ${objet}` : "Nouveau message depuis margothubertdiet.com",
     );
+    sendingRef.current = true;
     setSending(true);
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
@@ -220,6 +230,7 @@ export function HomePage() {
     } catch {
       setError("Le message n’a pas pu partir. Vous pouvez écrire directement à margothubertdiet@gmail.com ou appeler le 06 42 95 33 29.");
     } finally {
+      sendingRef.current = false;
       setSending(false);
     }
   }
@@ -231,7 +242,7 @@ export function HomePage() {
         <img className="decor decor-b" src="/media/rameau-white.png" alt="" />
         <div className="hero-inner">
           <img className="hero-logo" src="/media/logo-feuilles.png" alt="Logo Margot Hubert" />
-          <h2 className="hero-name">Margot Hubert</h2>
+          <p className="hero-name">Margot Hubert</p>
           <h1 className="hero-role">Diététicienne nutritionniste à Retonfey</h1>
           <GoldRule dark />
           <p className="hero-quote">« Mieux vous connaître, pour mieux vous accompagner. »</p>
@@ -755,7 +766,7 @@ export function HomePage() {
 
           <div className="form-card">
             {sent ? (
-              <div className="thanks">
+              <div className="thanks" role="status">
                 <h3>Merci pour votre message !</h3>
                 <p>Je l’ai bien reçu et reviendrai vers vous dans les meilleurs délais.</p>
                 <p>
@@ -771,7 +782,13 @@ export function HomePage() {
                   Vous pouvez également me contacter directement à l’aide du formulaire ci-dessous. Je prendrai le
                   temps de vous répondre dans les meilleurs délais.
                 </p>
-                <form className="fields" onSubmit={onSubmit} noValidate>
+                <form
+                  className="fields"
+                  method="post"
+                  action="https://api.web3forms.com/submit"
+                  onSubmit={onSubmit}
+                  noValidate
+                >
                   <input type="hidden" name="access_key" value="4a2a9373-71c4-483e-a9a9-782b99968173" />
                   <input type="hidden" name="subject" value="Nouveau message depuis margothubertdiet.com" />
                   <input
@@ -826,12 +843,16 @@ export function HomePage() {
                     médicales sensibles via ce formulaire.
                   </p>
                   <label className="consent">
-                    <input type="checkbox" name="consent" />
+                    <input type="checkbox" name="consent" required />
                     <span>
                       J’ai pris connaissance de la <Link to="/confidentialite">politique de confidentialité</Link>.
                     </span>
                   </label>
-                  {error && <p className="form-error">{error}</p>}
+                  {error && (
+                    <p className="form-error" role="alert">
+                      {error}
+                    </p>
+                  )}
                   <button className="btn btn-sage" type="submit" disabled={sending}>
                     {sending ? "Envoi en cours…" : "Envoyer mon message"} <Send />
                   </button>

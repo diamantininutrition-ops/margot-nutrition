@@ -1,0 +1,90 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npx vite build
+        env:
+          VITE_PUBLIC_HOSTNAME: www.margothubertdiet.com
+          VITE_GROK_EXTENSIONS: "0"
+
+      - name: Verify static output
+        run: |
+          set -eu
+          root=".vercel/output/static"
+          files="
+            index.html
+            mon-parcours/index.html
+            confidentialite/index.html
+            mentions-legales/index.html
+            dieteticienne/index.html
+            pour-qui/index.html
+            contact/index.html
+            copie-de-consultations/index.html
+            consultations/index.html
+            secteur/index.html
+            CNAME
+            .nojekyll
+            robots.txt
+            sitemap.xml
+            404.html
+          "
+          for file in $files; do
+            path="$root/$file"
+            if [ ! -e "$path" ]; then
+              echo "Fichier manquant : $path"
+              exit 1
+            fi
+            if [ "$file" != ".nojekyll" ] && [ ! -s "$path" ]; then
+              echo "Fichier vide : $path"
+              exit 1
+            fi
+          done
+          test "$(tr -d '\n' < "$root/CNAME")" = "www.margothubertdiet.com"
+          if find "$root" -type f \( -name '*.html' -o -name '*.xml' -o -name '*.txt' -o -name 'CNAME' \) -print0 | xargs -0 grep -nE 'grok-sandbox\.com|localhost|github\.io' ; then
+            echo "URL interdite dans les pages publiées"
+            exit 1
+          fi
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .vercel/output/static
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

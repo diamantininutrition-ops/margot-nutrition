@@ -5,7 +5,24 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 
+function NotFound() {
+  return (
+    <main className="legal">
+      <div className="legal-inner">
+        <h1>Page introuvable</h1>
+        <p>Cette adresse ne correspond à aucune page du site.</p>
+        <p>
+          <a className="btn btn-plum" href="/">
+            Retour à l’accueil
+          </a>
+        </p>
+      </div>
+    </main>
+  );
+}
+
 export const Route = createRootRoute({
+  notFoundComponent: NotFound,
   head: () => ({
     meta: [
       { charSet: "utf-8" },

@@ -1,15 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/site-meta";
+
+const TITLE = "Mentions légales — Margot Hubert";
+const DESCRIPTION = "Mentions légales du site de Margot Hubert, diététicienne nutritionniste à Retonfey.";
 
 export const Route = createFileRoute("/mentions-legales")({
-  head: () => ({
-    meta: [
-      { title: "Mentions légales — Margot Hubert" },
-      {
-        name: "description",
-        content: "Mentions légales du site de Margot Hubert, diététicienne nutritionniste à Retonfey.",
-      },
-    ],
-  }),
+  head: () => pageHead({ title: TITLE, description: DESCRIPTION, path: "/mentions-legales", type: "website" }),
   component: MentionsLegales,
 });
 
@@ -47,6 +43,19 @@ function MentionsLegales() {
         <p>
           Les informations transmises via le formulaire de contact sont utilisées uniquement pour répondre à votre
           demande. Le détail figure dans la <Link to="/confidentialite">politique de confidentialité</Link>.
+        </p>
+        <h2>Hébergeur</h2>
+        <p>
+          GitHub, Inc. (GitHub Pages)
+          <br />
+          88 Colin P. Kelly Jr. Street
+          <br />
+          San Francisco, CA 94107
+          <br />
+          États-Unis
+        </p>
+        <p>
+          <a href="https://pages.github.com">https://pages.github.com</a>
         </p>
       </div>
     </main>

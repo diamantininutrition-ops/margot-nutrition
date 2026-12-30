@@ -1,16 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/site-meta";
+
+const TITLE = "Politique de confidentialité — Margot Hubert";
+const DESCRIPTION =
+  "Politique de confidentialité du site de Margot Hubert, diététicienne nutritionniste à Retonfey.";
 
 export const Route = createFileRoute("/confidentialite")({
-  head: () => ({
-    meta: [
-      { title: "Politique de confidentialité — Margot Hubert" },
-      {
-        name: "description",
-        content:
-          "Politique de confidentialité du site de Margot Hubert, diététicienne nutritionniste à Retonfey.",
-      },
-    ],
-  }),
+  head: () => pageHead({ title: TITLE, description: DESCRIPTION, path: "/confidentialite", type: "website" }),
   component: Confidentialite,
 });
 
@@ -44,6 +40,13 @@ function Confidentialite() {
         <p>
           Les messages sont destinés à Margot Hubert et conservés le temps de traiter votre demande, puis au plus
           pendant la durée nécessaire au suivi de l’échange.
+        </p>
+        <p>
+          Les messages envoyés via le formulaire transitent par le service Web3Forms, qui les transmet par e-mail à
+          Margot Hubert.
+        </p>
+        <p>
+          Le site charge des polices depuis Google Fonts. Cette requête transmet l’adresse IP du visiteur à Google.
         </p>
         <h2>Doctolib</h2>
         <p>
